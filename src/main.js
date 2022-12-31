@@ -1,0 +1,64 @@
+import * as dotenv from 'dotenv'
+dotenv.config()
+
+import express from 'express'
+import morgan, { token } from 'morgan'
+import chalk from 'chalk'
+
+const app = express()
+
+app.use(
+  morgan((tokens, req, res) => {
+    const method = (() => {
+      const temp = `[${tokens.method(req, res)}]`
+      switch (temp) {
+        case '[GET]':
+          return chalk.green('[    GET]')
+        case '[HEAD]':
+          return chalk.greenBright('[   HEAD]')
+        case '[POST]':
+          return chalk.yellow('[   POST]')
+        case '[PUT]':
+          return chalk.yellowBright('[    PUT]')
+        case '[PATCH]':
+          return chalk.cyan('[  PATCH]')
+        case '[DELETE]':
+          return chalk.red('[ DELETE]')
+        case '[OPTIONS]':
+          return chalk.blueBright('[OPTIONS]')
+        default:
+          return chalk.grey(temp)
+      }
+    })()
+    const url = tokens.url(req, res)
+    const status = (() => {
+      const temp = tokens.status(req, res)
+      if (temp == 418) {
+        return chalk.bgBlueBright(temp)
+      } else if (temp < 200) {
+        return chalk.blueBright(temp)
+      } else if (temp < 300) {
+        return chalk.greenBright(temp)
+      } else if (temp < 400) {
+        return chalk.yellowBright(temp)
+      } else if (temp < 500) {
+        return chalk.redBright(temp)
+      } else {
+        return chalk.bgRed(temp)
+      }
+    })()
+    const contentLength = tokens.res(req, res, 'content-length')
+    const respondTime = tokens['response-time'](req, res)
+    return [method, url, status, contentLength, '-', respondTime, 'ms'].join(
+      ' ',
+    )
+  }),
+)
+
+app.get('/', (req, res) => {
+  res.status(200).end()
+})
+
+app.listen(process.env.PORT, () => {
+  console.log(`Server started at port ${chalk.blueBright(process.env.PORT)}.`)
+})
