@@ -2,7 +2,7 @@ import * as dotenv from 'dotenv'
 dotenv.config()
 
 import express from 'express'
-import morgan, { token } from 'morgan'
+import morgan from 'morgan'
 import chalk from 'chalk'
 
 const app = express()
@@ -55,8 +55,13 @@ app.use(
   }),
 )
 
+app.use((req, res, next) => {
+  res.contentType('application/json')
+  next()
+})
+
 app.get('/', (req, res) => {
-  res.status(200).end()
+  res.status(200).json({ message: 'Hello, World!' })
 })
 
 app.listen(process.env.PORT, () => {
