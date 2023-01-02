@@ -1,0 +1,45 @@
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+async function handler(req, res) {
+  try {
+    if (typeof req.headers['username'] !== 'string') {
+      res.status(400).json({ error: 'INVALID_USERNAME' })
+    } else if (req.headers['username'].match(/^[A-z0-9_-]{2,48}$/) === null) {
+      res.status(400).json({ error: 'INVALID_USERNAME' })
+    } else if (typeof req.headers['password-sha256'] !== 'string') {
+      res.status(400).json({ error: 'INVALID_PASSWORD_SHA256' })
+    } else if (req.headers['password-sha256'].length != 44) {
+      res.status(400).json({ error: 'INVALID_PASSWORD_SHA256' })
+    } else {
+      if (
+        (await prisma.user.count({
+          where: { username: req.headers['username'] },
+        })) !== 0
+      ) {
+        res.status(400).json({ error: 'USERNAME_NOT_AVAILABLE' })
+      } else {
+        var isSuperuser = false
+        if ((await prisma.user.count()) === 0) {
+          isSuperuser = true
+        }
+        await prisma.user.create({
+          data: {
+            username: req.headers['username'],
+            passwordSha256: req.headers['password-sha256'],
+            isSuperuser,
+          },
+        })
+        res.status(200).end()
+      }
+    }
+    await prisma.$disconnect()
+  } catch (error) {
+    res.status(500).end()
+    await prisma.$disconnect()
+    throw error
+  }
+}
+
+export default handler

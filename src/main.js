@@ -61,8 +61,11 @@ app.use((req, res, next) => {
 })
 
 app.get('/', (req, res) => {
-  res.status(200).json({ message: 'Hello, World!' })
+  res.status(200).json({ message: 'Hello! This is a Campfire server.' })
 })
+
+import userSignUp from './api/user/sign-up.js'
+app.post('/api/user/sign-up', userSignUp)
 
 app.listen(process.env.PORT, () => {
   console.log(`Server started at port ${chalk.blueBright(process.env.PORT)}.`)
