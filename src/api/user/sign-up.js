@@ -45,7 +45,7 @@ async function handler(req, res) {
   } catch (error) {
     res.status(500).end()
     await prisma.$disconnect()
-    throw error
+    console.error(error)
   }
 }
 
