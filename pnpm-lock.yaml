@@ -8,6 +8,7 @@ specifiers:
   morgan: ^1.10.0
   nodemon: ^2.0.20
   prisma: ^4.8.0
+  uuid: ^9.0.0
 
 dependencies:
   '@prisma/client': 4.8.0_prisma@4.8.0
@@ -15,6 +16,7 @@ dependencies:
   dotenv: 16.0.3
   express: 4.18.2
   morgan: 1.10.0
+  uuid: 9.0.0
 
 devDependencies:
   nodemon: 2.0.20
@@ -704,6 +706,11 @@ packages:
   /utils-merge/1.0.1:
     resolution: {integrity: sha1-n5VxD1CiZ5R7LMwSR0HBAoQn5xM=}
     engines: {node: '>= 0.4.0'}
+    dev: false
+
+  /uuid/9.0.0:
+    resolution: {integrity: sha512-MXcSTerfPa4uqyzStbRoTgt5XIe3x5+42+q1sDuy3R5MDk66URdLMOZe5aPX/SQd+kuYAh0FdP/pO28IkQyTeg==}
+    hasBin: true
     dev: false
 
   /vary/1.1.2:
