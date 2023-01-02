@@ -10,4 +10,55 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// TODO: implement database schema
+model User {
+  id             BigInt     @id @default(autoincrement())
+  username       String     @unique
+  displayName    String?
+  passwordSha256 String
+  isSuperuser    Boolean    @default(false) // indicates if it's a root account
+  sessions       Session[]
+  channels       Channel[]
+  schedules      Schedule[]
+  playlists      Playlist[]
+}
+
+model Session {
+  id        BigInt   @id @default(autoincrement())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    BigInt
+  token     String
+  issuedAt  DateTime
+  expiresAt DateTime
+}
+
+model Channel {
+  id        BigInt     @id @default(autoincrement())
+  name      String? // is unset, use `id`
+  schedules Schedule[]
+  owners    User[]
+}
+
+model Schedule {
+  id         BigInt   @id @default(autoincrement())
+  startTime  DateTime
+  playlist   Playlist @relation(fields: [playlistId], references: [id])
+  playlistId BigInt
+  owners     User[]
+  channel    Channel? @relation(fields: [channelId], references: [id])
+  channelId  BigInt?
+}
+
+model Playlist {
+  id        BigInt     @id @default(autoincrement())
+  items     Media[]
+  schedules Schedule[]
+  owners    User[]
+}
+
+model Media {
+  id         BigInt    @id @default(autoincrement())
+  url        String    @unique
+  duration   Int // duration in ms, required when calculating playlist total duration
+  Playlist   Playlist? @relation(fields: [playlistId], references: [id])
+  playlistId BigInt?
+}
