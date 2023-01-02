@@ -24,13 +24,20 @@ async function handler(req, res) {
         if ((await prisma.user.count()) === 0) {
           isSuperuser = true
         }
-        await prisma.user.create({
+        const savedUser = await prisma.user.create({
           data: {
             username: req.headers['username'],
             passwordSha256: req.headers['password-sha256'],
             isSuperuser,
           },
         })
+
+        await prisma.profile.create({
+          data: {
+            id: savedUser.id,
+          },
+        })
+
         res.status(200).end()
       }
     }

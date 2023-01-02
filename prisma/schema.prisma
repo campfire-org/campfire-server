@@ -13,13 +13,19 @@ datasource db {
 model User {
   id             BigInt     @id @default(autoincrement())
   username       String     @unique
-  displayName    String?
   passwordSha256 String // base64(sha256(password))
   isSuperuser    Boolean    @default(false) // indicates if it's a root account
+  profile        Profile?
   sessions       Session[]
   channels       Channel[]
   schedules      Schedule[]
   playlists      Playlist[]
+}
+
+model Profile {
+  id          BigInt  @id
+  user        User    @relation(fields: [id], references: [id])
+  displayName String?
 }
 
 model Session {
