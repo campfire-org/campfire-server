@@ -70,6 +70,9 @@ app.post('/api/user/sign-up', userSignUp)
 import userSignIn from './api/user/sign-in.js'
 app.post('/api/user/sign-in', userSignIn)
 
+import profileGet from './api/profile/get.js'
+app.post('/api/profile/get', profileGet)
+
 app.listen(process.env.PORT, () => {
   console.log(`Server started at port ${chalk.blueBright(process.env.PORT)}.`)
 })
