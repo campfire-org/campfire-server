@@ -55,6 +55,8 @@ app.use(
   }),
 )
 
+app.use(express.json())
+
 app.use((req, res, next) => {
   res.contentType('application/json')
   next()
@@ -72,6 +74,9 @@ app.post('/api/user/sign-in', userSignIn)
 
 import profileGet from './api/profile/get.js'
 app.post('/api/profile/get', profileGet)
+
+import profileUpdate from './api/profile/update.js'
+app.post('/api/profile/update', profileUpdate)
 
 app.listen(process.env.PORT, () => {
   console.log(`Server started at port ${chalk.blueBright(process.env.PORT)}.`)

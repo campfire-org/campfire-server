@@ -1,31 +1,35 @@
-async function verifyToken(prisma, username, token) {
+async function verifyToken(prisma, req, res) {
   try {
-    if (typeof username !== 'string') {
-      throw { error: 'INVALID_USERNAME' }
-    } else if (typeof token !== 'string') {
-      throw { error: 'INVALID_TOKEN' }
+    if (typeof req.headers['username'] !== 'string') {
+      res.status(400).json({ error: 'INVALID_USERNAME' })
+      return false
+    } else if (typeof req.headers['token'] !== 'string') {
+      res.status(400).json({ error: 'INVALID_TOKEN' })
+      return false
     } else {
       const session = await prisma.session.findFirst({
         where: {
           userId: (
             await prisma.user.findUniqueOrThrow({
               where: {
-                username: username,
+                username: req.headers['username'],
               },
             })
           ).id,
-          token: token,
+          token: req.headers['token'],
         },
       })
       if (session == null) {
-        throw { error: 'INCORRECT_TOKEN' }
+        res.status(400).json({ error: 'INVALID_TOKEN' })
+        return false
       } else {
         return true
       }
     }
   } catch (error) {
     if (error['code'] === 'P2025') {
-      throw { error: 'USER_NOT_FOUND' }
+      res.status(400).json({ error: 'USER_NOT_FOUND' })
+      return false
     } else {
       throw error
     }
