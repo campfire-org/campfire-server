@@ -4,6 +4,18 @@ import verifyToken from '../user/_verify-token.js'
 
 const prisma = new PrismaClient()
 
+/**
+ * [POST]
+ *
+ * Request:
+ *   Headers:
+ *     username String
+ *     token String
+ *
+ *   Body: {
+ *     displayName String?
+ *   }
+ */
 async function handler(req, res) {
   try {
     const verified = await verifyToken(prisma, req, res)

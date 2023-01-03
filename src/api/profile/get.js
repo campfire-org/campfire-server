@@ -2,6 +2,17 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
+/**
+ * [POST]
+ *
+ * Request:
+ *   Headers:
+ *     username String
+ *
+ * Response: {
+ *   displayName String?
+ * }
+ */
 async function handler(req, res) {
   try {
     if (typeof req.headers['username'] !== 'string') {
