@@ -78,6 +78,9 @@ app.post('/api/profile/get', profileGet)
 import profileUpdate from './api/profile/update.js'
 app.post('/api/profile/update', profileUpdate)
 
+import channelCreate from './api/channel/create.js'
+app.post('/api/channel/create', channelCreate)
+
 app.listen(process.env.PORT, () => {
   console.log(`Server started at port ${chalk.blueBright(process.env.PORT)}.`)
 })
