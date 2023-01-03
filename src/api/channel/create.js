@@ -10,7 +10,10 @@ const prisma = new PrismaClient()
  *   Headers:
  *     username String
  *     token String
+ *
+ *   Body: {
  *     name String?
+ *   }
  *
  * Response: {
  *   id String // parsed from BigInt
@@ -22,8 +25,8 @@ async function handler(req, res) {
       const savedChannel = await prisma.channel.create({
         data: {
           name:
-            typeof req.headers['name'] === 'string'
-              ? req.headers['name']
+            typeof req.body['name'] === 'string'
+              ? req.body['name']
               : null,
           owners: { connect: [{ username: req.headers['username'] }] },
         },
