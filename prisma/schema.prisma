@@ -39,7 +39,7 @@ model Session {
 
 model Channel {
   id        BigInt     @id @default(autoincrement())
-  name      String? // is unset, use `id`
+  name      String? // if unset, use `id`
   schedules Schedule[]
   owners    User[]
 }
