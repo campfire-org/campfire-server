@@ -62,9 +62,8 @@ model Playlist {
 }
 
 model Media {
-  id         BigInt    @id @default(autoincrement())
-  url        String    @unique
-  duration   Int // duration in ms, required when calculating playlist total duration
-  Playlist   Playlist? @relation(fields: [playlistId], references: [id])
-  playlistId BigInt?
+  id        BigInt     @id @default(autoincrement())
+  url       String     @unique
+  duration  Int // duration in ms, required when calculating playlist total duration
+  playlists Playlist[]
 }
