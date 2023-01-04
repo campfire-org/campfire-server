@@ -40,7 +40,7 @@ async function handler(req, res) {
     }
     await prisma.$disconnect()
   } catch (error) {
-    if ((error['code'] = 'ERR_INVALID_ARG_TYPE')) {
+    if (error['code'] === 'ERR_INVALID_ARG_TYPE') {
       res.status(400).json({ error: 'INVALID_BODY' })
     } else {
       res.status(500).end()
