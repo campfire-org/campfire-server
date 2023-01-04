@@ -12,6 +12,7 @@ const prisma = new PrismaClient()
  */
 async function handler(req, res) {
   try {
+    // TODO: Implement sign up coupon code (?)
     if (typeof req.headers['username'] !== 'string') {
       res.status(400).json({ error: 'INVALID_USERNAME' })
     } else if (req.headers['username'].match(/^[A-z0-9_-]{2,48}$/) === null) {
