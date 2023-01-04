@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import { PrismaClientValidationError } from '@prisma/client/runtime/index.js'
 import verifyToken from '../user/_verify-token.js'
 
 const prisma = new PrismaClient()
@@ -14,6 +15,9 @@ const prisma = new PrismaClient()
  *   Body: {
  *     url String
  *     duration Int
+ *     title String?
+ *     authors String[]
+ *     public Boolean? @default(false)
  *   }
  *
  * Response: {
@@ -28,16 +32,22 @@ async function handler(req, res) {
       } else {
         try {
           const url = new URL(req.body['url'])
+          req.body['url'] = url.toString()
+          delete req.body['id']
+          req.body['owners'] = {
+            connect: [{ username: req.headers['username'] }],
+          }
           const savedMedia = await prisma.media.create({
-            data: { url: url.toString(), duration: req.body['duration'] },
+            data: req.body,
           })
           res.status(200).json({ id: savedMedia.id.toString() })
         } catch (error) {
           if (error['code'] === 'ERR_INVALID_URL') {
             res.status(400).json({ error: 'INVALID_MEDIA_URL' })
+          } else if (error instanceof PrismaClientValidationError) {
+            res.status(400).json({ error: 'INVALID_FIELD' })
           } else {
             res.status(500).end()
-            console.error(error)
           }
         }
       }

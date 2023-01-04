@@ -20,6 +20,7 @@ model User {
   channels       Channel[]
   schedules      Schedule[]
   playlists      Playlist[]
+  medias         Media[]
 }
 
 model Profile {
@@ -63,7 +64,11 @@ model Playlist {
 
 model Media {
   id        BigInt     @id @default(autoincrement())
-  url       String     @unique
+  url       String
   duration  Int // duration in ms, required when calculating playlist total duration
+  title     String?
+  authors   String[]
+  public    Boolean    @default(false)
+  owners    User[]
   playlists Playlist[]
 }
