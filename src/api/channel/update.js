@@ -20,7 +20,7 @@ const prisma = new PrismaClient()
 async function handler(req, res) {
   try {
     if (await verifyToken(prisma, req, res)) {
-      // TODO: Check if the user has the ownership of the channel
+      // FIXME: Check if the user has the ownership of the channel
       delete req.body['id']
       try {
         const id = BigInt(req.headers['channel-id'])
