@@ -39,6 +39,7 @@ async function handler(req, res) {
           if (error instanceof PrismaClientValidationError) {
             res.status(400).json({ error: 'INVALID_FIELD' })
           } else {
+            console.error(error)
             res.status(500).end()
           }
         }
