@@ -23,12 +23,11 @@ async function handler(req, res) {
   try {
     // TODO: Implement API media update
     res.status(200).end()
-    await prisma.$disconnect()
   } catch (error) {
     res.status(500).end()
-    await prisma.$disconnect()
     console.error(error)
   }
+  await prisma.$disconnect()
 }
 
 export default handler

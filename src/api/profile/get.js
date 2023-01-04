@@ -30,7 +30,6 @@ async function handler(req, res) {
       delete profile.id
       res.status(200).json(profile)
     }
-    await prisma.$disconnect()
   } catch (error) {
     if (error['code'] === 'P2025') {
       res.status(400).json({ error: 'USER_NOT_FOUND' })
@@ -38,8 +37,8 @@ async function handler(req, res) {
       res.status(500).end()
       console.error(error)
     }
-    await prisma.$disconnect()
   }
+  await prisma.$disconnect()
 }
 
 export default handler

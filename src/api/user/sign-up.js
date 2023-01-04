@@ -50,12 +50,11 @@ async function handler(req, res) {
         res.status(200).end()
       }
     }
-    await prisma.$disconnect()
   } catch (error) {
     res.status(500).end()
-    await prisma.$disconnect()
     console.error(error)
   }
+  await prisma.$disconnect()
 }
 
 export default handler

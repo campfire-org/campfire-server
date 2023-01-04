@@ -24,21 +24,17 @@ async function handler(req, res) {
     if (await verifyToken(prisma, req, res)) {
       const savedChannel = await prisma.channel.create({
         data: {
-          name:
-            typeof req.body['name'] === 'string'
-              ? req.body['name']
-              : null,
+          name: typeof req.body['name'] === 'string' ? req.body['name'] : null,
           owners: { connect: [{ username: req.headers['username'] }] },
         },
       })
       res.status(200).json({ id: savedChannel.id.toString() })
     }
-    await prisma.$disconnect()
   } catch (error) {
     res.status(500).end()
-    await prisma.$disconnect()
     console.error(error)
   }
+  await prisma.$disconnect()
 }
 
 export default handler
