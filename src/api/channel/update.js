@@ -23,38 +23,45 @@ const prisma = new PrismaClient()
 async function handler(req, res) {
   try {
     if (await verifyToken(prisma, req, res)) {
+      var id
       try {
-        delete req.body['id']
-        const id = BigInt(req.headers['channel-id'])
-        await prisma.channel.findFirstOrThrow({
-          where: {
-            id: id,
-            owners: { some: { username: req.headers['username'] } },
-          },
-        })
-        await prisma.channel.update({
-          where: { id: id },
-          data: req.body,
-        })
-        res.status(200).end()
+        id = BigInt(req.headers['channel-id'])
       } catch (error) {
-        if (error['code'] === 'ERR_INVALID_ARG_TYPE') {
-          res.status(400).json({ error: 'INVALID_BODY' })
-        } else if (error instanceof PrismaClientKnownRequestError) {
-          res.status(400).json({ error: 'PERMISSION_DENIED' })
-        } else if (error instanceof TypeError) {
-          res.status(400).json({ error: 'INVALID_CHANNEL_ID' })
-        } else if (error instanceof PrismaClientValidationError) {
-          res.status(400).json({ error: 'INVALID_FIELD' })
-        } else {
-          console.error(error)
-          res.status(500).end()
-        }
+        res.status(400).json({ error: 'INVALID_CHANNEL_ID' })
+        return
       }
+
+      await prisma.channel.findFirstOrThrow({
+        where: {
+          id: id,
+          owners: { some: { username: req.headers['username'] } },
+        },
+      })
+
+      delete req.body['id']
+      delete req.body['schedules']
+      delete req.body['owners']
+      await prisma.channel.update({
+        where: { id: id },
+        data: req.body,
+      })
+
+      res.status(200).end()
     }
   } catch (error) {
-    res.status(500).end()
-    console.error(error)
+    if (error['code'] === 'ERR_INVALID_ARG_TYPE') {
+      res.status(400).json({ error: 'INVALID_BODY' })
+    } else if (
+      error instanceof PrismaClientKnownRequestError &&
+      error['code'] === 'P2025'
+    ) {
+      res.status(400).json({ error: 'PERMISSION_DENIED' })
+    } else if (error instanceof PrismaClientValidationError) {
+      res.status(400).json({ error: 'INVALID_FIELD' })
+    } else {
+      console.error(error)
+      res.status(500).end()
+    }
   }
   await prisma.$disconnect()
 }
