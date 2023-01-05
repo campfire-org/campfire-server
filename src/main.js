@@ -84,6 +84,9 @@ app.post('/api/channel/create', channelCreate)
 import channelUpdate from './api/channel/update.js'
 app.post('/api/channel/update', channelUpdate)
 
+import playlistCreate from './api/playlist/create.js'
+app.post('/api/playlist/create', playlistCreate)
+
 import mediaCreate from './api/media/create.js'
 app.post('/api/media/create', mediaCreate)
 
