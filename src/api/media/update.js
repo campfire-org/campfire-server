@@ -12,9 +12,9 @@ const prisma = new PrismaClient()
  *
  * Request:
  *   Headers:
- *     username: String
- *     token: String
- *     media-id: String
+ *     username String
+ *     token String
+ *     media-id String
  *
  *   Body: {
  *     url String?
