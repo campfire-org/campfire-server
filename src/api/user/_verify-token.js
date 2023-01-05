@@ -23,6 +23,7 @@ async function verifyToken(prisma, req, res) {
         res.status(400).json({ error: 'INVALID_TOKEN' })
         return false
       } else {
+        // FIXME: Verify if the token has expired
         return true
       }
     }
