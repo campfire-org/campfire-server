@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import verifyToken from '../user/_verify-token.js'
 
 const prisma = new PrismaClient()
 
@@ -16,10 +17,12 @@ const prisma = new PrismaClient()
  */
 async function handler(req, res) {
   try {
-    // TODO: Implement API /playlist/create
-    // with user auth, then create a playlist in the database, respond with the playlist id
-    // remember to only connect owners to the user, this is not the place to add media or connect to a schedule or something
-    res.status(200).end()
+    if (verifyToken(prisma, req, res)) {
+      const savedPlaylist = await prisma.playlist.create({
+        data: { owners: { connect: [{ username: req.headers['username'] }] } },
+      })
+      res.status(200).json({ id: savedPlaylist.id.toString() })
+    }
   } catch (error) {
     res.status(500).end()
     console.error(error)
