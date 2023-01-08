@@ -27,7 +27,6 @@ async function handler(req, res) {
     const itemsAmount = (
       await prisma.playlist.findFirstOrThrow({
         where: { id: id },
-        include: { items: true },
       })
     ).items.length
 
