@@ -14,7 +14,7 @@ const prisma = new PrismaClient()
  *   Headers:
  *     username String
  *     token String
- *     id String
+ *     channel-id String
  *
  *   Body: {
  *     name String?
