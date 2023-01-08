@@ -55,7 +55,7 @@ async function handler(req, res) {
       error instanceof PrismaClientKnownRequestError &&
       error['code'] === 'P2025'
     ) {
-      res.status(400).json({ error: 'PERMISSION_DENIED' })
+      res.status(400).json({ error: 'INVALID_CHANNEL_ID' })
     } else if (error instanceof PrismaClientValidationError) {
       res.status(400).json({ error: 'INVALID_FIELD' })
     } else {
