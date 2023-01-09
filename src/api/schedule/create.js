@@ -57,6 +57,11 @@ async function handler(req, res) {
       error['code'] === 'P2003'
     ) {
       res.status(400).json({ error: 'INVALID_FIELD' })
+    } else if (
+      error instanceof PrismaClientKnownRequestError &&
+      error['code'] === 'P2003'
+    ) {
+      res.status(400).json({ error: 'INVALID_FIELD' })
     } else {
       res.status(500).end()
       console.error(error)
