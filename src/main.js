@@ -84,6 +84,9 @@ app.post('/api/channel/create', channelCreate)
 import channelUpdate from './api/channel/update.js'
 app.post('/api/channel/update', channelUpdate)
 
+import scheduleCreate from './api/schedule/create.js'
+app.post('/api/schedule/create', scheduleCreate)
+
 import playlistCreate from './api/playlist/create.js'
 app.post('/api/playlist/create', playlistCreate)
 

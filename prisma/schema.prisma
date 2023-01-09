@@ -51,8 +51,8 @@ model Schedule {
   playlist   Playlist @relation(fields: [playlistId], references: [id])
   playlistId BigInt
   owners     User[]
-  channel    Channel? @relation(fields: [channelId], references: [id])
-  channelId  BigInt?
+  channel    Channel @relation(fields: [channelId], references: [id])
+  channelId  BigInt
 }
 
 model Playlist {
