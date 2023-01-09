@@ -14,11 +14,11 @@ const prisma = new PrismaClient()
  *     playlist-id String
  *
  *   Body: {
- *     <item-index>: <media-id String>
+ *     <item-index> <media-id String>
  *   }
  *
  * Response: {
- *   items: String[]
+ *   items String[]
  * }
  */
 async function handler(req, res) {

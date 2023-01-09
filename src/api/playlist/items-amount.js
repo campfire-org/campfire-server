@@ -11,7 +11,7 @@ const prisma = new PrismaClient()
  *     playlist-id String
  *
  * Response: {
- *   items-amount: Number
+ *   items-amount Number
  * }
  */
 async function handler(req, res) {
