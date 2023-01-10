@@ -13,9 +13,7 @@ const prisma = new PrismaClient()
  *     token String
  *     playlist-id String
  *
- *   Body: {
- *     media-id String[]
- *   }
+ *   Body: String[] // array of media-id
  *
  * Response: {
  *   items String[]

@@ -102,6 +102,9 @@ app.post('/api/playlist/items-update', playlistItemsUpdate)
 import playlistItemsAppend from './api/playlist/items-append.js'
 app.post('/api/playlist/items-append', playlistItemsAppend)
 
+import playlistItemsRemove from './api/playlist/items-remove.js'
+app.post('/api/playlist/items-remove', playlistItemsRemove)
+
 import mediaCreate from './api/media/create.js'
 app.post('/api/media/create', mediaCreate)
 
