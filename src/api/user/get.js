@@ -29,7 +29,10 @@ async function handler(req, res) {
     })
     user.id = user.id.toString()
     delete user.passwordSha256
-    user.channels = user.channels.map((x) => x.id.toString())
+    user.channels = user.channels.map((x) => {
+      x.id = x.id.toString()
+      return x
+    })
 
     res.status(200).json(user)
   } catch (error) {
