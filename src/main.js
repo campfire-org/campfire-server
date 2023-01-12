@@ -72,6 +72,9 @@ app.post('/api/user/sign-up', userSignUp)
 import userSignIn from './api/user/sign-in.js'
 app.post('/api/user/sign-in', userSignIn)
 
+import userSignOut from './api/user/sign-out.js'
+app.post('/api/user/sign-out', userSignOut)
+
 import userGet from './api/user/get.js'
 app.post('/api/user/get', userGet)
 
