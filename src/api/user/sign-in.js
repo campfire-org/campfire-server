@@ -10,6 +10,12 @@ const prisma = new PrismaClient()
  *   Headers:
  *     username String
  *     password-sha256 String
+ * 
+ * Response: {
+ *   token String
+ *   issuedAt String
+ *   expiresAt String
+ * }
  */
 async function handler(req, res) {
   try {
