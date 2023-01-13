@@ -28,13 +28,15 @@ async function handler(req, res) {
 
     const channel = await prisma.channel.findFirstOrThrow({
       where: { id: id },
-      include: { schedules: true, owners: true },
+      include: { schedules: { orderBy: { startTime: 'desc' } }, owners: true },
     })
 
     channel.id = channel.id.toString()
     channel.schedules = channel.schedules.map((x) => x.id.toString())
-    channel.owners = channel.owners.map((x) => x.id.toString())
-
+    channel.owners = channel.owners.map((x) => ({
+      id: x.id.toString(),
+      username: x.username,
+    }))
     res.status(200).json(channel)
   } catch (error) {
     if (
