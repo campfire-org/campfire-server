@@ -87,8 +87,6 @@ async function handler(req, res) {
     const startTime = channel.schedules[0].startTime.getTime()
     const endTime = startTime + duration
 
-    console.log({ now, startTime })
-
     res.status(200).json({
       isLive: startTime < now && now < endTime,
     })
