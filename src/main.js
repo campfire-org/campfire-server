@@ -93,6 +93,9 @@ app.post('/api/channel/update', channelUpdate)
 import channelGet from './api/channel/get.js'
 app.post('/api/channel/get', channelGet)
 
+import channelIsLive from './api/channel/is-live.js'
+app.post('/api/channel/is-live', channelIsLive)
+
 import scheduleCreate from './api/schedule/create.js'
 app.post('/api/schedule/create', scheduleCreate)
 
