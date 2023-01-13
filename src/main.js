@@ -99,6 +99,9 @@ app.post('/api/schedule/create', scheduleCreate)
 import scheduleUpdate from './api/schedule/update.js'
 app.post('/api/schedule/update', scheduleUpdate)
 
+import scheduleGet from './api/schedule/get.js'
+app.post('/api/schedule/get', scheduleGet)
+
 import playlistCreate from './api/playlist/create.js'
 app.post('/api/playlist/create', playlistCreate)
 
