@@ -48,7 +48,7 @@ async function handler(req, res) {
         },
         include: {
           schedules: {
-            orderBy: { startTime: 'asc' },
+            orderBy: { startTime: 'desc' },
             take: 1,
             include: { playlist: true },
           },
@@ -86,9 +86,11 @@ async function handler(req, res) {
     now = now.getTime()
     const startTime = channel.schedules[0].startTime.getTime()
     const endTime = startTime + duration
+    const isLive = startTime < now && now < endTime
 
     res.status(200).json({
-      isLive: startTime < now && now < endTime,
+      isLive: isLive,
+      liveSchedule: isLive ? channel.schedules[0].id.toString() : null,
     })
   } catch (error) {
     res.status(500).end()
