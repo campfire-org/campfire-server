@@ -129,6 +129,9 @@ app.post('/api/media/create', mediaCreate)
 import mediaUpdate from './api/media/update.js'
 app.post('/api/media/update', mediaUpdate)
 
+import mediaGet from './api/media/get.js'
+app.post('/api/media/get', mediaGet)
+
 app.listen(process.env.PORT, () => {
   console.log(`Server started at port ${chalk.blueBright(process.env.PORT)}.`)
 })

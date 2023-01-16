@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/index.js'
 
 const prisma = new PrismaClient()
 
@@ -46,7 +47,7 @@ async function handler(req, res) {
       error instanceof PrismaClientKnownRequestError &&
       error['code'] === 'P2025'
     ) {
-      res.status(400).json({ error: 'INVALID_CHANNEL_ID' })
+      res.status(400).json({ error: 'INVALID_PLAYLIST_ID' })
     } else {
       res.status(500).end()
       console.error(error)
