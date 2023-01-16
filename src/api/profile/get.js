@@ -27,6 +27,7 @@ async function handler(req, res) {
           ).id,
         },
       })
+      // TODO: Preprocess data by not selecting unused columns
       delete profile.id
       res.status(200).json(profile)
     }

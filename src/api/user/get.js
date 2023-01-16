@@ -28,6 +28,7 @@ async function handler(req, res) {
       include: { channels: true },
     })
     user.id = user.id.toString()
+    // TODO: Preprocess data by not selecting unused columns
     delete user.passwordSha256
     user.channels = user.channels.map((x) => {
       x.id = x.id.toString()

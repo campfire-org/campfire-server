@@ -36,6 +36,7 @@ async function handler(req, res) {
     schedule.startTime = schedule.startTime.toJSON()
     schedule.playlistId = schedule.playlistId.toString()
     schedule.channelId = schedule.channelId.toString()
+    // TODO: Preprocess data by not selecting unused columns
     schedule.owners = schedule.owners.map((x) => ({
       id: x.id.toString(),
       username: x.username,

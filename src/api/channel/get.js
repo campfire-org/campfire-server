@@ -33,6 +33,7 @@ async function handler(req, res) {
 
     channel.id = channel.id.toString()
     channel.schedules = channel.schedules.map((x) => x.id.toString())
+    // TODO: Preprocess data by not selecting unused columns
     channel.owners = channel.owners.map((x) => ({
       id: x.id.toString(),
       username: x.username,
